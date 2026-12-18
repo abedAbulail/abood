@@ -1,0 +1,7 @@
+Tool: built-in image_gen image editor
+Input: public/images/ad2091e5-b221-46c6-b3e9-81b765c522d5.jpg
+Output: public/images/portrait-cutout.png
+Transparent background: true
+
+Final prompt:
+Edit target: the supplied portrait photo. Use case: background-extraction / identity-preserve. Make a clean photorealistic transparent PNG cutout of the exact same seated man. REMOVE the entire room, plant, marble walls, golden light strip, and all visible chair/upholstery. KEEP the man exactly as photographed: identical face, head angle looking left, hair, beard, sunglasses, black blazer, black turtleneck, crossed legs, hand and wristwatch. Preserve original proportions, clothing details, natural golden lighting and original photo texture. Include the whole visible silhouette from top of hair to the original lower crop of the crossed legs, without inventing limbs or a new pose. Clean precise alpha edges around hair, shoulders, sleeves, hand and trousers. Fully transparent background, no checkerboard baked in, no replacement background, no glow, no text, no frame. Single person only. This cutout is for a premium portfolio website hero.
