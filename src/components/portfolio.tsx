@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, ArrowRight, Download, Menu, X, Code2, Sparkles, Workflow, Layers3, Mail, Phone, Star, Check, GraduationCap, Globe2, AudioLines, Send, ShoppingBag, Terminal } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Download, Menu, X, Code2, Sparkles, Workflow, Layers3, Mail, Phone, Star, Check, GraduationCap, Globe2, AudioLines, Send, ShoppingBag, Terminal, Atom } from "lucide-react";
 import { content, type Locale } from "@/lib/content";
 import { Hero } from "./hero";
 import { Skills } from "./skills";
@@ -12,13 +12,15 @@ import { WorkProcess } from "./work-process";
 import { Pricing, projectPlans, getPlanLabel } from "./pricing";
 import { ProjectGrid } from "./project-grid";
 import { ProjectDetails } from "./project-details";
+import { StarCatcher } from "./star-catcher";
+import { AboutExperience } from "./about-experience";
 import type { Project } from "@/lib/project-types";
 import "./portfolio-theme.css";
 import "./portfolio-enhancements.css";
 
 const serviceIcons = [Code2, Sparkles, Workflow, Layers3];
 
-export type PortfolioProps = { lang: Locale; page?: "home" | "projects" | "contact" | "pricing" | "project"; projectSlug?: string; projects: Project[] };
+export type PortfolioProps = { lang: Locale; page?: "home" | "about" | "projects" | "contact" | "pricing" | "project"; projectSlug?: string; projects: Project[] };
 export function Portfolio({ lang, page = "home", projectSlug, projects }: PortfolioProps) {
   const getProject = (slug: string, _lang: Locale) => projects.find(project=>project.slug===slug);
   const t = content[lang];
@@ -28,7 +30,7 @@ export function Portfolio({ lang, page = "home", projectSlug, projects }: Portfo
   const homeAnchor = (id: string) => page === "home" ? "#" + id : base + "#" + id;
   const navItems = [
     { id: "home", label: ar ? "الرئيسية" : "Home", href: base },
-    { id: "about", label: ar ? "نبذة عنّي" : "About", href: homeAnchor("about") },
+    { id: "about", label: ar ? "نبذة عني" : "About", href: base + "/about" },
     { id: "skills", label: ar ? "المهارات" : "Skills", href: homeAnchor("skills") },
     { id: "projects", label: ar ? "المشاريع" : "Projects", href: base + "/projects" },
     { id: "pricing", label: ar ? "الأسعار" : "Pricing", href: base + "/pricing" },
@@ -102,13 +104,19 @@ export function Portfolio({ lang, page = "home", projectSlug, projects }: Portfo
     <main id="main" className="public-main" key={page}>
       {page === "home" && <Hero lang={lang} projectCount={projects.length}/>}
 
-      {page === "home" && (<div className="tech-strip"><div className="container"><span className="tech-caption">{ar ? "أدوات تتحوّل إلى حلول" : "TURNING TOOLS INTO SOLUTIONS"}</span><div className="tech-names"><span><Code2 size={18}/> Python</span><span>FastAPI<span className="tech-dot">↗</span></span><span>React<span className="react-mark">✳</span></span><span>Next.js</span><span><Layers3 size={17}/> PostgreSQL</span><span className="tech-last">LLM Systems</span></div></div></div>)}
+      {page === "home" && (<div className="tech-strip"><div className="container"><span className="tech-caption">{ar ? "أدوات تتحوّل إلى حلول" : "TURNING TOOLS INTO SOLUTIONS"}</span><div className="tech-names"><span><Code2 size={18}/> Python</span><span>FastAPI<ArrowUpRight className="tech-dot" size={14} strokeWidth={2.2}/></span><span>React<Atom className="react-mark" size={17} strokeWidth={2}/></span><span>Next.js</span><span><Layers3 size={17}/> PostgreSQL</span><span className="tech-last">LLM Systems</span></div></div></div>)}
 
       {page === "home" && (<section id="about" className="section about-section"><div className="container"><p className="section-label reveal">{t.aboutLabel}</p><div className="about-grid"><div className="about-image-wrap reveal"><img src="/images/ad2091e5-b221-46c6-b3e9-81b765c522d5.jpg" alt={t.name} className="about-image" loading="lazy" width={1086} height={1448}/><div className="image-grain"/><div className="about-photo-caption"><span>{t.name}</span><span>ENGINEER / HUMAN</span></div><div className="experience-stamp"><strong>2<span>+</span></strong><span>{t.years}</span></div></div><div className="about-copy reveal"><h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2><p className="lead">{t.aboutLead}</p><p>{t.aboutBody}</p><p>{t.aboutBody2}</p><div className="education-line"><GraduationCap size={23}/><div><strong>{t.education}</strong><span>{t.university}</span></div></div><div className="about-small"><Globe2 size={14}/>{t.language}</div></div></div></div></section>)}
 
       {page === "home" && (<section id="expertise" className="section expertise-section"><div className="container"><div className="section-heading reveal"><div><p className="section-label">{t.expertiseLabel}</p><h2>{t.expertiseTitle}<br/><em>{t.expertiseAccent}</em></h2></div><p>{t.expertiseIntro}</p></div><div className="service-grid">{t.services.map((service,i) => { const Icon = serviceIcons[i]; return <article key={service.title} className="service-card reveal"><div className="service-top"><Icon size={27} strokeWidth={1.4}/><span>0{i+1}</span></div><h3>{service.title}</h3><p>{service.description}</p><div className="tags">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article>; })}</div></div></section>)}
       {page === "home" && <Skills lang={lang}/>}
       {page === "home" && <WorkProcess lang={lang}/>}
+      {page === "home" && <StarCatcher lang={lang}/>}
+
+      {page === "about" && <>
+        <section className="section about-page-intro"><div className="container"><p className="section-label">{ar ? "نبذة عني" : "A LITTLE ABOUT ME"}</p><div className="about-grid"><div className="about-image-wrap"><img src="/images/ad2091e5-b221-46c6-b3e9-81b765c522d5.jpg" alt={t.name} className="about-image" width={1086} height={1448}/><div className="image-grain"/><div className="about-photo-caption"><span>{t.name}</span><span>ENGINEER / HUMAN</span></div><div className="experience-stamp"><strong>2<span>+</span></strong><span>{t.years}</span></div></div><div className="about-copy"><h1 className="route-title">{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h1><p className="lead">{t.aboutLead}</p><p>{t.aboutBody}</p><p>{t.aboutBody2}</p><div className="education-line"><GraduationCap size={23}/><div><strong>{t.education}</strong><span>{t.university}</span></div></div><div className="about-small"><Globe2 size={14}/>{t.language}</div></div></div></div></section>
+        <AboutExperience lang={lang}/>
+      </>}
 
       {page === "projects" && <ProjectGrid lang={lang} projects={projects}/>}
       {page === "project" && projectSlug && <ProjectDetails lang={lang} project={projects.find(project=>project.slug===projectSlug)!} key={projectSlug}/>}

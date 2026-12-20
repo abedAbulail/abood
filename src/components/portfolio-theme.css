@@ -98,7 +98,7 @@ html[lang=ar] .portfolio-site .project-tile h2{font-size:19px;letter-spacing:0;l
 .portfolio-site .tech-strip{background:#0d0d0d;border-color:var(--line)}
 .portfolio-site .tech-names>span{color:#cecece}
 .portfolio-site .tech-caption{color:#747474}
-.portfolio-site .tech-dot,.portfolio-site .react-mark{color:#aaa}
+.portfolio-site .tech-dot,.portfolio-site .react-mark{display:inline-block;flex:0 0 auto;margin-inline-start:5px;color:#aaa;vertical-align:middle}
 .portfolio-site .about-image{filter:grayscale(1);border-radius:4px}
 .portfolio-site .about-image-wrap{background:#171717}
 .portfolio-site .image-grain{background:linear-gradient(0deg,#090909c9,transparent 45%)}
