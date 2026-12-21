@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const lalezar = localFont({ src: "../../public/fonts/lalezar.ttf", variable: "--font-lalezar", display: "swap" });
+const cairo = localFont({ src: "../../public/fonts/cairo-800.ttf", variable: "--font-cairo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
@@ -12,5 +16,5 @@ export const metadata: Metadata = {
 };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = (await headers()).get("x-portfolio-locale") === "ar" ? "ar" : "en";
-  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}><body>{children}</body></html>;
+  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${lalezar.variable} ${cairo.variable}`}><body>{children}</body></html>;
 }

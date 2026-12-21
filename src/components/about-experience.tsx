@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, RotateCw } from "lucide-react";
 import type { Locale } from "@/lib/content";
 
@@ -40,7 +40,7 @@ const compliments = [
   { ar: ["أنت", "بتستاهل", "كل خير"], en: ["You", "deserve", "good things"] },
 ];
 
-export function AboutExperience({ lang }: { lang: Locale }) {
+export function AboutExperience({ lang, betweenChallengeAndChoice, betweenChoiceAndHire }: { lang: Locale; betweenChallengeAndChoice?: ReactNode; betweenChoiceAndHire?: ReactNode }) {
   const ar = lang === "ar";
   const [questionIndex, setQuestionIndex] = useState<number | null>(null);
   const [wheelRotation, setWheelRotation] = useState(-90);
@@ -169,6 +169,7 @@ export function AboutExperience({ lang }: { lang: Locale }) {
         <button className="button button-gold" onClick={pickQuestion} disabled={spinning}><RotateCw size={17}/>{spinning ? (ar ? "تدور…" : "Spinning…") : ar ? "لف العجلة" : "Spin the wheel"}</button>
       </div></div>
     </div></section>
+    {betweenChallengeAndChoice}
     <section className="section about-games about-choice-section"><div className="container"><div className="section-heading"><div><p className="section-label">{ar ? "لو خيروك" : "WOULD YOU RATHER?"}</p><h2>{ar ? "اكتشف مدى التقارب بيننا" : "See how alike we are"}</h2></div><p>{ar ? "اختر جوابك في خمس جولات، وشوف نسبة التقارب بيننا." : "Make your pick in five rounds and see how closely we match."}</p></div>
       <div className="about-game-card choice-card"><div className="choice-gauge" role="img" aria-label={result ? (ar ? `مؤشر التقارب ${similarity}%` : `Similarity gauge ${similarity}%`) : (ar ? "عداد التقارب" : "Similarity gauge")}>
         <svg viewBox="0 0 300 180" aria-hidden="true"><path className="choice-gauge-arc" d="M 28 154 A 122 122 0 0 1 272 154"/><path className="choice-gauge-inner" d="M 48 154 A 102 102 0 0 1 252 154"/><g className="choice-gauge-needle" style={{ transform: `rotate(${gaugeAngle}deg)` }}><path d="M 150 154 L 146 61 L 150 48 L 154 61 L 150 154 Z"/></g><circle className="choice-gauge-hub" cx="150" cy="154" r="9"/></svg>
@@ -178,6 +179,7 @@ export function AboutExperience({ lang }: { lang: Locale }) {
         {result && <><p className="about-game-feedback">{ar ? "النسبة للمرح فقط، مش مقياس علمي!" : "Just for fun, not a scientific measure!"}</p><button className="button button-gold" onClick={() => { setResult(false); setAnswersGiven([]); }}><RotateCw size={17}/>{ar ? "العب مرة ثانية" : "Play again"}</button></>}
       </div></div>
     </div></section>
+    {betweenChoiceAndHire}
     <section className="section about-games hire-wheel-section"><div className="container"><div className="section-heading"><div><p className="section-label">{ar ? "قرار مصيري جدًا" : "A VERY SERIOUS DECISION"}</p><h2>{ar ? "بتشغّلني ولا لأ؟" : "Would you hire me?"}</h2></div><p>{ar ? "لفّ العجلة وخلي الجاذبية تقرر… بس غالبًا عارفين وين رح توقف." : "Spin the wheel and let gravity decide… though we both know where it will land."}</p></div>
       <div className="about-game-card hire-game-card"><div key={hireSpinCount} className={`hire-wheel ${hireSpinning ? "is-swinging" : hireResult ? "has-landed" : ""}`} aria-label={ar ? "عجلة قرار التوظيف" : "Would you hire me wheel"}>
         <span className="hire-half hire-half-top">{ar ? "ما تشغّلني" : "DON'T HIRE"}</span><span className="hire-half hire-half-bottom">{ar ? "شغّلني" : "HIRE ME"}</span>

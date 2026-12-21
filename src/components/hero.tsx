@@ -1,43 +1,20 @@
 "use client";
-import { useRef, type PointerEvent } from "react";
-import { Download, Mail, MessageCircle } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { content, type Locale } from "@/lib/content";
 import "./hero.css";
-
-function GitHubIcon() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.5 6a4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.6 2.5 5.6 2.8 5.6 2.8A4.3 4.3 0 0 0 5.5 6a4.7 4.7 0 0 0-1.2 3.5c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.8v3.5"/></svg>;
-}
-
-export function Hero({ lang, projectCount }: { lang: Locale; projectCount: number }) {
-  const t = content[lang];
-  const ar = lang === "ar";
-  const portrait = useRef<HTMLDivElement>(null);
-  function followPointer(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    portrait.current?.style.setProperty("--portrait-x", `${((event.clientX-bounds.left)/bounds.width-.5)*14}px`);
-    portrait.current?.style.setProperty("--portrait-y", `${((event.clientY-bounds.top)/bounds.height-.5)*10}px`);
-  }
-  return <section className="hero hero-reference" id="top" aria-labelledby="hero-title" onPointerMove={followPointer} onPointerLeave={()=>{portrait.current?.style.setProperty("--portrait-x","0px");portrait.current?.style.setProperty("--portrait-y","0px");}}>
-    <div className="rf-shell"><div className="rf-main">
-      <div className="rf-copy">
-        <p className="rf-greeting">{ar ? "مرحبًا، أنا" : "Hi, I am"}<strong>{t.name}</strong></p>
-        <h1 className="rf-title" id="hero-title">{ar ? <>مهندس ذكاء اصطناعي<span>وأنظمة خلفية</span></> : <>AI & Backend<span>Engineer</span></>}</h1>
-        <p className="rf-description">{t.intro}</p>
-        <div className="rf-socials" aria-label={ar ? "روابط التواصل" : "Social links"}>
-          <a href="https://github.com/abedAbulail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon/></a>
-          <a href="https://www.linkedin.com/in/abdulrahman-abulail-5192b8300" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span className="rf-linkedin">in</span></a>
-          <a href="mailto:abulailabood7@gmail.com" aria-label={ar ? "البريد الإلكتروني" : "Email"}><Mail size={17}/></a>
-          <a href="https://wa.me/972594435028" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><MessageCircle size={17}/></a>
-        </div>
-        <div className="rf-actions"><a className="rf-hire" href={"/"+lang+"/contact"}>{ar ? "لنتعاون" : "Hire me"}</a><a className="rf-cv" href={`/api/cv?lang=${lang}`} download><Download size={16}/>{t.cv}</a></div>
-        <div className="rf-stats">
-          <div><strong dir="ltr">2+</strong><span>{ar ? "سنوات خبرة" : "Years experience"}</span></div>
-          <div><strong>{projectCount}</strong><span>{ar ? "مشاريع مختارة" : "Featured projects"}</span></div>
-          <div><strong dir="ltr">AR / EN</strong><span>{ar ? "لغات التواصل" : "Languages"}</span></div>
-        </div>
-      </div>
-      <div className="rf-visual"><div className="rf-circle" aria-hidden="true"/><div ref={portrait} className="hero-portrait rf-cutout"><img src="/images/portrait-cutout.png" alt={t.name} width={1086} height={1448} fetchPriority="high"/></div></div>
-    </div></div>
-  </section>;
+export function Hero({ lang, projectCount: _projectCount }: { lang: Locale; projectCount: number }) {
+ const ar=lang==="ar", t=content[lang];
+ const chips=["Python","FastAPI","React","Next.js","PostgreSQL","LLM Systems"];
+ const repeated=[...chips,...chips,...chips,...chips];
+ const svgRef=useRef<SVGSVGElement>(null);
+ useEffect(()=>{let alive=true;document.fonts.ready.then(()=>{if(!alive||!svgRef.current)return;const text=svgRef.current.querySelector("text");if(!text)return;const b=text.getBBox();svgRef.current.setAttribute("viewBox",`${b.x-8} ${b.y-8} ${b.width+16} ${b.height+16}`)});return()=>{alive=false}},[lang]);
+ return <section className="hero" id="top" aria-labelledby="hero-title">
+  <svg ref={svgRef} className="giant" viewBox="0 0 1000 300" aria-hidden="true"><defs><linearGradient id="nameFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ebdcd2"/><stop offset="1" stopColor="#ebdcd2"/></linearGradient></defs><text x="500" y="215" textAnchor="middle" direction={ar?"rtl":"ltr"}>{ar?"\u0639\u0628\u062f\u0627\u0644\u0631\u062d\u0645\u0646":"ABDALRAHMAN"}</text></svg>
+  <img className="portrait" src="/images/portrait-plum-trimmed.webp" alt="" fetchPriority="high"/>
+  <div className="intro"><span className="about-label">{ar?"\u0646\u0628\u0630\u0629 \u0639\u0646\u064a":"ABOUT ME"}</span><p>{ar?"\u0623\u062d\u0648\u0651\u0644 \u0627\u0644\u0623\u0641\u0643\u0627\u0631 \u0627\u0644\u0645\u0639\u0642\u0651\u062f\u0629 \u0625\u0644\u0649 \u0645\u0646\u0635\u0627\u062a \u0628\u0631\u0645\u062c\u064a\u0629 \u0645\u0648\u062b\u0648\u0642\u0629\u060c \u0648\u0648\u0643\u0644\u0627\u0621 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a\u060c \u0648\u0623\u062a\u0645\u062a\u0629 \u062a\u062f\u0641\u0639 \u0623\u0639\u0645\u0627\u0644\u0643 \u0644\u0644\u0623\u0645\u0627\u0645.":t.intro}</p></div>
+  <div className="numbers">{[["+2",ar?"\u0633\u0646\u0648\u0627\u062a \u062e\u0628\u0631\u0629":"Years of experience"],[String(_projectCount||8),ar?"\u0645\u0634\u0627\u0631\u064a\u0639 \u0645\u062e\u062a\u0627\u0631\u0629":"Selected projects"],["AR / EN",ar?"\u0644\u063a\u0627\u062a \u0627\u0644\u062a\u0648\u0627\u0635\u0644":"Languages"]].map(([n,label])=><div className="number-row" key={label}><strong>{n}</strong><span>{label}</span></div>)}</div>
+  <h1 className="hero-role" id="hero-title">{ar?"\u0645\u0647\u0646\u062f\u0633 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a":"AI Engineer"}<span>{ar?"\u0648\u0623\u0646\u0638\u0645\u0629 \u062e\u0644\u0641\u064a\u0629":"& Backend Systems"}</span></h1>
+  <div className="hero-social-row"><a className="hero-collab" href={`/${lang}/contact`}>{ar?"\u0644\u0646\u062a\u0639\u0627\u0648\u0646":"Let’s collaborate"}</a><a href="https://github.com/abedAbulail" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="https://www.linkedin.com/in/abdulrahman-abulail-5192b8300" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="mailto:abulailabood7@gmail.com" aria-label="Email">@</a></div>
+  <div className="marquee" aria-label={ar?"\u0627\u0644\u062a\u0642\u0646\u064a\u0627\u062a":"Technologies"}><div className="marquee-track">{[0,1].map(copy=><div className="chip-half" key={copy} aria-hidden={copy===1}>{repeated.map((label,i)=><span className="chip" key={`${label}-${i}`}><i aria-hidden="true">+</i>{label}</span>)}</div>)}</div></div>
+ </section>;
 }
